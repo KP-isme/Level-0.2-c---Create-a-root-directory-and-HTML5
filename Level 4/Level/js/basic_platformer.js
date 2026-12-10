@@ -5,34 +5,42 @@ var context;
 var timer;
 var interval;
 var player;
+var key = false;
 
 
 	canvas = document.getElementById("canvas");
 	context = canvas.getContext("2d");	
 
-	player = new GameObject({x:150});
+	player = new GameObject({x:100, y:canvas.height/2-100});
 
 	platform0 = new GameObject();
-		platform0.width = 150;
+		platform0.width = canvas.width-300;
 		platform0.x = platform0.width/2;
-		platform0.y = player.y +player.height/2 + platform0.height/2;
 		platform0.color = "#66ff33";
 		
 	
 	platform1 = new GameObject();
-		platform1.width = 575;
-		platform1.x = canvas.width -platform1.width/2;
-		platform1.y = player.y +player.height/2 + platform1.height/2;
-		platform1.color = "#66ff33";
+		platform1.x = 500;
+		platform1.y = platform0.y- platform0.height/2 - platform1.height/2;
+		platform1.color = "#ffff00";
+		
+	platform2 = new GameObject();
+		platform2.width = canvas.width-300;
+		platform2.x = platform0.width/2;
+		platform2.color = "#66ff33";
+		platform2.y = platform0.y- 200;
+		platform2.color = "#66ff33";
+
 		
 	
-	goal = new GameObject({width:24, height:50, x:platform1.x + 100, y:platform1.y-100, color:"#00ffff"});
+	goal = new GameObject({width:24, height:50, x:20, y:platform0.y-100, color:"#00ffff"});
 	
 
 	var fX = .85;
 	var fY = .97;
 	
 	var gravity = 1;
+	
 
 	interval = 1000/60;
 	timer = setInterval(animate, interval);
@@ -65,6 +73,7 @@ function animate()
 	player.x += Math.round(player.vx);
 	player.y += Math.round(player.vy);
 	
+	platform1.x += platform1.vx;
 
 	while(platform0.hitTestPoint(player.bottom()) && player.vy >=0)
 	{
@@ -82,7 +91,41 @@ function animate()
 		player.x--;
 		player.vx = 0;
 	}
-	
+	while(platform0.hitTestPoint(player.top()) && player.vy <=0)
+	{
+		player.y++;
+		player.vy = 0;
+	}
+	while(platform2.hitTestPoint(player.top()) && player.vy <=0)
+	{
+		player.y++;
+		player.vy = 0;
+	}
+	while(platform2.hitTestPoint(player.bottom()) && player.vy >=0)
+	{
+		player.y--;
+		player.vy = 0;
+		player.canJump = true;
+	}
+	while(platform2.hitTestPoint(player.left()) && player.vx <=0)
+	{
+		player.x++;
+		player.vx = 0;
+	}
+	while(platform2.hitTestPoint(player.right()) && player.vx >=0)
+	{
+		player.x--;
+		player.vx = 0;
+	}
+	if (key && player.hitTestObject(platform1))
+	{
+		platform1.y = 10000;
+	}
+	while(platform1.hitTestPoint(player.top()) && player.vy <=0)
+	{
+		player.y++;
+		player.vy = 0;
+	}
 	while(platform1.hitTestPoint(player.bottom()) && player.vy >=0)
 	{
 		player.y--;
@@ -99,44 +142,41 @@ function animate()
 		player.x--;
 		player.vx = 0;
 	}
-	
-	
-	//---------Objective: Jump the gap to get the blue pearl----------------------------------------------------------------------------------------------------
-	//---------Call the players drawDebug() function to see where his current hitpoints are
-	//---------Change the objects in the hitTestPoint function so that the player has a hitpoint on his bottom left and bottom right.
-	//---------You will need to manually draw these new points if you want to see them for debugging purposes.
-	player.hitTestObject
-	player.drawDebug();
-	/*-------------------------------------------------------------------------------------------------------------------------------------
-				NOTE: An unnecessary but great alternative to simply changing the object literals in the hitTestPoint 
-				would be to create actual bottomRight() and bottomLeft() methods in your GameObject. However this is not necessary to complete this level. 
-				You simply need to change the values of the x and y properties of the object literals listed below to find the solution.
-	*/
 
-	while(platform0.hitTestPoint({x: player.x - player.width/2, y: player.y + player.height/2}) && player.vy >=0)
-	{
-		player.y--;
-		player.vy = 0;
-		player.canJump = true;
-	}
 	
-	while(platform1.hitTestPoint({x: player.x + player.width/2, y: player.y + player.height/2}) && player.vy >=0)
-	{
-		player.y--;
-		player.vy = 0;
-		player.canJump = true;
-	}
+	//---------Objective: Let Me Out!---------------------------------------------------------------------------------------------------- 
+	//---------Run this program first.
+	//---------Get the pearl to open the door--------------------------------------------------------------------------------------------
+	//---------Hint: you'll need a new variable to keep track of the key-----------------------------------------------------------------
 	
 	if(player.hitTestObject(goal))
 	{
-		goal.y = 100000;
+		goal.y = 10000;
+		key = true;
 	}
 
+	if (key && player.hitTestObject(platform1))
+	{
+		platform1.y = 10000;
+	}
+	
+
+
+
+	
+
+	
+	
+	
+	
 	
 	platform0.drawRect();
+	platform2.drawRect();
 	platform1.drawRect();
-
 	player.drawRect();
 	
+	//Show hit points
+	player.drawDebug();
 	goal.drawCircle();
 }
+
