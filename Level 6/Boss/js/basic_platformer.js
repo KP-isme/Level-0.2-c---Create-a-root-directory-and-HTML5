@@ -8,6 +8,12 @@ var player;
 var key = false;
 var score = 0;
 
+
+//setting camera 
+var cameraX = 0;
+var cameraY = 0;
+
+
 	
 	canvas = document.getElementById("canvas");
 	context = canvas.getContext("2d");	
@@ -55,7 +61,11 @@ var score = 0;
 
 function animate()
 {
-	
+	//new stuff for following camera \/ \/ \/
+	cameraX = player.x - canvas.width / 2;
+	cameraY = player.y - canvas.height / 2;
+	//new stuff for following camera /\ /\ /\
+
 	context.clearRect(0,0,canvas.width, canvas.height);	
 
 	context.fillStyle = "black";
@@ -223,15 +233,20 @@ function animate()
 	
 	
 	
-	platform0.drawRect();
-	platform2.drawRect();
-	platform1.drawRect();
-	platform3.drawRect();
-	player.drawRect();
-	
-	//Show hit points
-	player.drawDebug();
-	goal.drawCircle();
-	coin.drawCircle();
+context.save();
+
+context.translate(-cameraX, -cameraY); //this is for camera
+
+platform0.drawRect();
+platform2.drawRect();
+platform1.drawRect();
+platform3.drawRect();
+player.drawRect();
+//Show hit points
+player.drawDebug();
+goal.drawCircle();
+coin.drawCircle();
+
+context.restore();
 }
 
