@@ -6,7 +6,7 @@ function GameObject(obj)
 		this.width = 100;
 		this.height = 100;
 		this.color = "#ff0000";
-		this.force = 1;
+		this.force = 1.2;
 		this.ax = 1;
 		this.ay = 1;
 		this.vx = 0;
@@ -14,7 +14,7 @@ function GameObject(obj)
 
 	//whether or not the object can jump
 	this.canJump = false;
-	this.jumpHeight = -25;
+	this.jumpHeight = -30;
 	
 	//------Allows us to pass object literals into the class to define its properties--------//
 		//------This eliminate the need to pass in the property arguments in a specific order------------//
