@@ -2,6 +2,7 @@ var w = false;
 var a = false;
 var s = false;
 var d = false;
+var r = false
 
 
 document.addEventListener("keydown", press);
@@ -28,8 +29,12 @@ function press(e)
 	{
 		d = true;
 	}
+	if(e.keyCode == 82)
+	{
+		r = true;
+	}
 }
-
+ 
 function release(e)
 {
 	//---This logs key codes into the browser's console.
@@ -50,5 +55,9 @@ function release(e)
 	if(e.keyCode == 68)
 	{
 		d = false;
+	}
+	if(e.keyCode == 82)
+	{
+		r = false;
 	}
 }
